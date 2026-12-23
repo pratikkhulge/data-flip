@@ -17,8 +17,9 @@
   "scripts": {
     "lint": "eslint .",
     "test": "node --test test/*.test.js",
+    "test:smoke": "node scripts/smoke-test.js",
     "audit": "npm audit --omit=dev",
-    "prepublishOnly": "npm run lint && npm test && npm audit --omit=dev"
+    "prepublishOnly": "npm run lint && npm test && npm run test:smoke && npm audit --omit=dev"
   },
   "keywords": [
     "json",

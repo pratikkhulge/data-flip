@@ -1,0 +1,69 @@
+{
+  "name": "data-flip",
+  "version": "2.0.0",
+  "description": "Convert between JSON, CSV, TSV/TXT, NDJSON and XLSX with delimiter auto-detection. Zero-vulnerability dependencies, TypeScript types included.",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "examples.js",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test test/",
+    "audit": "npm audit --omit=dev",
+    "prepublishOnly": "npm test && npm audit --omit=dev"
+  },
+  "keywords": [
+    "json",
+    "csv",
+    "txt",
+    "xlsx",
+    "excel",
+    "converter",
+    "parser",
+    "json2csv",
+    "csv2json",
+    "txt2json",
+    "json2txt",
+    "txt2csv",
+    "csv2txt",
+    "xlsx2csv",
+    "excel2csv",
+    "data-conversion",
+    "format-converter",
+    "delimiter",
+    "auto-detect",
+    "ndjson",
+    "tsv",
+    "typescript",
+    "spreadsheet",
+    "csv-parser",
+    "xlsx-to-json",
+    "json-to-xlsx"
+  ],
+  "author": "Pratik Khulge",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pratikkhulge/data-flip.git"
+  },
+  "bugs": {
+    "url": "https://github.com/pratikkhulge/data-flip/issues"
+  },
+  "homepage": "https://github.com/pratikkhulge/data-flip#readme",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "json2csv": "^5.0.7",
+    "read-excel-file": "^9.3.32",
+    "write-excel-file": "^4.1.23"
+  },
+  "types": "index.d.ts",
+  "publishConfig": {
+    "access": "public"
+  }
+}

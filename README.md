@@ -5,7 +5,7 @@
 [![license](https://img.shields.io/npm/l/data-flip.svg)](LICENSE)
 
 Convert between **JSON, CSV, TSV/TXT, NDJSON and XLSX** in one tiny Node.js library.
-Delimiter auto-detection, RFC 4180 quoting, TypeScript types, and a dependency tree with **0 known vulnerabilities**.
+Delimiter auto-detection, RFC 4180 quoting, TypeScript types, and a tiny dependency tree (one runtime dependency) with **0 known vulnerabilities**.
 
 ```bash
 npm install data-flip

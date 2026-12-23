@@ -6,6 +6,7 @@
   "files": [
     "index.js",
     "index.d.ts",
+    "lib/",
     "examples.js",
     "README.md",
     "LICENSE",
@@ -59,9 +60,7 @@
     "node": ">=20.19"
   },
   "dependencies": {
-    "json2csv": "^5.0.7",
-    "read-excel-file": "^9.3.32",
-    "write-excel-file": "^4.1.23"
+    "read-excel-file": "^9.3.32"
   },
   "types": "index.d.ts",
   "publishConfig": {

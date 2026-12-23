@@ -1,6 +1,6 @@
 'use strict';
 
-const { Parser } = require('json2csv');
+const { writeXlsx } = require('./lib/xlsx-writer');
 
 /**
  * data-flip: convert between JSON, CSV, TXT/TSV, NDJSON and XLSX.
@@ -123,8 +123,16 @@ class DataFormatConverter {
   static jsonToCsv(data, options = {}) {
     const rows = toArray(data);
     const fields = options.fields || collectHeaders(rows);
-    const parser = new Parser({ fields, delimiter: options.delimiter || ',' });
-    return parser.parse(rows);
+    const delimiter = options.delimiter || ',';
+    const quote = v => `"${v.replace(/"/g, '""')}"`;
+    const cell = v => {
+      if (v === undefined || v === null) return '';
+      if (typeof v === 'number' || typeof v === 'boolean') return String(v);
+      return quote(cellToString(v));
+    };
+    const lines = [fields.map(f => quote(String(f))).join(delimiter)];
+    for (const row of rows) lines.push(fields.map(f => cell(row ? row[f] : undefined)).join(delimiter));
+    return lines.join('\n');
   }
 
   /**
@@ -335,20 +343,10 @@ class DataFormatConverter {
   static async jsonToXlsx(data, options = {}) {
     const rows = toArray(data);
     const headers = options.fields || collectHeaders(rows);
-    const cell = v => {
-      if (v === undefined || v === null) return { value: '' };
-      if (typeof v === 'number' || typeof v === 'boolean') return { value: v };
-      if (v instanceof Date) return { value: v, format: 'yyyy-mm-dd hh:mm:ss' };
-      return { value: cellToString(v) };
-    };
-    const sheetData = [
-      headers.map(h => ({ value: String(h), fontWeight: 'bold' })),
-      ...rows.map(r => headers.map(h => cell(r ? r[h] : undefined)))
-    ];
-    const writeXlsx = require('write-excel-file/node').default;
-    const file = writeXlsx(sheetData, { sheet: options.sheetName || 'Sheet1' });
-    if (options.filePath) await file.toFile(options.filePath);
-    return file.toBuffer();
+    const sheetData = [headers.map(String), ...rows.map(r => headers.map(h => (r ? r[h] : undefined)))];
+    const buffer = writeXlsx(sheetData, { sheetName: options.sheetName });
+    if (options.filePath) await require('node:fs/promises').writeFile(options.filePath, buffer);
+    return buffer;
   }
 
   /**

@@ -5,6 +5,8 @@ All notable changes to this project are documented here. The format follows
 [Semantic Versioning](https://semver.org/).
 
 ## [2.0.1]
+### Changed
+- Dropped `json2csv` and `write-excel-file`: CSV and XLSX writing are now built in. Runtime dependencies went from ~50 packages to 6 (only `read-excel-file`), removing every deprecated/unmaintained transitive package.
 ### Fixed
 - Minimum supported Node.js is now 20.19 (XLSX writer dependencies require it); CI matrix updated to Node 20, 22 and 24.
 - Test script works on Node 22+.

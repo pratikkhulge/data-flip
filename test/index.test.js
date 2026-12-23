@@ -100,3 +100,34 @@ test('csvToXlsx converts numbers', async () => {
   const buf = await DataFlip.csvToXlsx('a,b\n1,x');
   assert.deepEqual(await DataFlip.xlsxToJson(buf), [{ a: 1, b: 'x' }]);
 });
+
+test('jsonToCsv escapes quotes, keeps numbers/booleans bare, blanks null', () => {
+  const csv = DataFlip.jsonToCsv([{ a: 'say "hi"', b: 1, c: true, d: null, e: 'x,y\nz' }]);
+  assert.equal(csv, '"a","b","c","d","e"\n"say ""hi""",1,true,,"x,y\nz"');
+  assert.deepEqual(DataFlip.csvToJson(csv), [{ a: 'say "hi"', b: '1', c: 'true', d: '', e: 'x,y\nz' }]);
+});
+
+test('XLSX writer: dates, booleans, special characters, empty cells', async () => {
+  const when = new Date('2024-03-05T10:30:00Z');
+  const buf = await DataFlip.jsonToXlsx([
+    { t: 'a & b <c> "d"', n: 1.5, b: true, d: when, e: null, ctl: 'x\u0001y' }
+  ]);
+  const [row] = await DataFlip.xlsxToJson(buf);
+  assert.equal(row.t, 'a & b <c> "d"');
+  assert.equal(row.n, 1.5);
+  assert.equal(row.b, true);
+  assert.equal(row.d.toISOString(), when.toISOString());
+  assert.equal(row.e, null);
+  assert.equal(row.ctl, 'xy');
+});
+
+test('XLSX writer: unicode, many columns, invalid sheet names', async () => {
+  const wide = {};
+  for (let i = 0; i < 30; i++) wide[`col${i}`] = i;
+  wide['名前'] = 'データ😀';
+  const [row] = await DataFlip.xlsxToJson(await DataFlip.jsonToXlsx([wide]));
+  assert.equal(row.col29, 29);
+  assert.equal(row['名前'], 'データ😀');
+  await assert.rejects(DataFlip.jsonToXlsx([{ a: 1 }], { sheetName: 'a/b' }), /Invalid sheet name/);
+  await assert.rejects(DataFlip.jsonToXlsx([{ a: 1 }], { sheetName: 'x'.repeat(32) }), /Invalid sheet name/);
+});

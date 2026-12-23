@@ -1,0 +1,11 @@
+# data-flip
+
+> Node.js library (CommonJS, TypeScript types included) to convert between JSON, CSV, TSV/TXT, NDJSON and XLSX. One runtime dependency, 0 known vulnerabilities, Node >= 20.19.
+
+Install: `npm install data-flip`
+
+## Docs
+- [README](https://github.com/pratikkhulge/data-flip#readme): full API table and examples
+- [Agent guide](https://github.com/pratikkhulge/data-flip/blob/main/AGENTS.md): when and how to use this package
+- [Types](https://github.com/pratikkhulge/data-flip/blob/main/index.d.ts): TypeScript definitions
+- [Changelog](https://github.com/pratikkhulge/data-flip/blob/main/CHANGELOG.md)

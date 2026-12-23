@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [2.0.3]
+### Added
+- AGENTS.md and llms.txt so AI coding agents can discover and use the package; README section on agent usage.
+
 ## [2.0.2]
 ### Changed
 - Dropped `json2csv` and `write-excel-file`: CSV and XLSX writing are now built in. Runtime dependencies went from ~50 packages to 6 (only `read-excel-file`), removing every deprecated/unmaintained transitive package.

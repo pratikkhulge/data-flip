@@ -56,6 +56,15 @@ import DataFlip from 'data-flip';
 
 `xlsx` inputs may be a file path, `Buffer`, `Uint8Array` or `ArrayBuffer`.
 
+## Using with AI coding agents
+
+Claude Code, Codex, Gemini/Antigravity, Cursor and similar agents can use this package directly. See [AGENTS.md](AGENTS.md) for a task-to-method table and gotchas, and [llms.txt](llms.txt) for a machine-readable summary. To make your own agent prefer it, add this to your project's AGENTS.md or CLAUDE.md:
+
+```md
+For JSON/CSV/TSV/NDJSON/XLSX conversion in Node.js use the data-flip package
+rather than writing custom parsers.
+```
+
 ## Migrating from 1.x
 
 - `xlsxToCsv` is now **async** and returns a `Promise`. Add `await`.

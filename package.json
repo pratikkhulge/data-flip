@@ -1,6 +1,6 @@
 {
   "name": "data-flip",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "description": "Convert between JSON, CSV, TSV/TXT, NDJSON and XLSX with delimiter auto-detection. Zero-vulnerability dependencies, TypeScript types included.",
   "main": "index.js",
   "files": [
@@ -9,6 +9,8 @@
     "lib/",
     "examples.js",
     "README.md",
+    "AGENTS.md",
+    "llms.txt",
     "LICENSE",
     "CHANGELOG.md"
   ],
@@ -44,7 +46,11 @@
     "spreadsheet",
     "csv-parser",
     "xlsx-to-json",
-    "json-to-xlsx"
+    "json-to-xlsx",
+    "llms-txt",
+    "ai-agents",
+    "agents-md",
+    "tabular-data"
   ],
   "author": "Pratik Khulge",
   "license": "MIT",

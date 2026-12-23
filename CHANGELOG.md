@@ -4,6 +4,11 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [2.0.1]
+### Fixed
+- Minimum supported Node.js is now 20.19 (XLSX writer dependencies require it); CI matrix updated to Node 20, 22 and 24.
+- Test script works on Node 22+.
+
 ## [2.0.0]
 ### Breaking
 - `xlsxToCsv` is now async (returns a Promise).

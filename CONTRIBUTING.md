@@ -16,7 +16,7 @@ npm install
 npm test
 ```
 
-Node.js 18 or newer is required.
+Node.js 20.19 or newer is required.
 
 ## Reporting bugs and requesting features
 

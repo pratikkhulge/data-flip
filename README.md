@@ -11,7 +11,7 @@ Delimiter auto-detection, RFC 4180 quoting, TypeScript types, and a dependency t
 npm install data-flip
 ```
 
-Requires Node.js 18+.
+Requires Node.js 20.19+.
 
 ## Quick start
 

@@ -1,6 +1,6 @@
 {
   "name": "data-flip",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Convert between JSON, CSV, TSV/TXT, NDJSON and XLSX with delimiter auto-detection. Zero-vulnerability dependencies, TypeScript types included.",
   "main": "index.js",
   "files": [
@@ -12,9 +12,10 @@
     "CHANGELOG.md"
   ],
   "scripts": {
-    "test": "node --test test/",
+    "lint": "eslint .",
+    "test": "node --test test/*.test.js",
     "audit": "npm audit --omit=dev",
-    "prepublishOnly": "npm test && npm audit --omit=dev"
+    "prepublishOnly": "npm run lint && npm test && npm audit --omit=dev"
   },
   "keywords": [
     "json",
@@ -55,7 +56,7 @@
   },
   "homepage": "https://github.com/pratikkhulge/data-flip#readme",
   "engines": {
-    "node": ">=18"
+    "node": ">=20.19"
   },
   "dependencies": {
     "json2csv": "^5.0.7",
@@ -65,5 +66,10 @@
   "types": "index.d.ts",
   "publishConfig": {
     "access": "public"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.1"
   }
 }

@@ -103,9 +103,9 @@ class DataFormatConverter {
    */
   static detectFormat(text) {
     if (typeof text !== 'string' || !text.trim()) throw new Error('Valid data string is required');
-    try { JSON.parse(text); return 'json'; } catch (e) { /* not JSON */ }
+    try { JSON.parse(text); return 'json'; } catch { /* not JSON */ }
     const lines = text.trim().split(/\r?\n/);
-    if (lines.length > 1 && lines.every(l => { try { JSON.parse(l); return true; } catch (e) { return false; } })) {
+    if (lines.length > 1 && lines.every(l => { try { JSON.parse(l); return true; } catch { return false; } })) {
       return 'ndjson';
     }
     const d = DataFormatConverter.detectDelimiter(text);

@@ -1,6 +1,6 @@
 {
   "name": "data-flip",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Convert between JSON, CSV, TSV/TXT, NDJSON and XLSX with delimiter auto-detection. Zero-vulnerability dependencies, TypeScript types included.",
   "main": "index.js",
   "files": [
